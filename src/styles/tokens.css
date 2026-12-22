@@ -59,7 +59,6 @@
 
   /* System UI chrome */
   --color-chrome-bg:       rgba(35, 7, 15, 0.88);
-  --color-chrome-border:   rgba(255, 153, 171, 0.15);
   --color-chrome-text:     #C9A6AE;
 
   /* Semantic */
@@ -181,7 +180,6 @@
 :root {
   --systembar-height: 96px;
   --window-titlebar:  32px;
-  --window-min-width: 240px;
 }
 
 @media (max-width: 768px) {

@@ -106,13 +106,13 @@ Raised and inset shadows are defined by `--shadow-raised`, `--shadow-raised-smal
 Configured in `netlify.toml`:
 - **Build Command:** `npm run build`
 - **Publish Directory:** `dist`
-- **Node Version:** `20`
+- **Node Version:** `24`
 - **Security Headers:** Strict HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy
 - **Cache Rules:** 1-year immutable caching for `/_astro/*` and `/fonts/*`
 - **Form Handling:** Build-time zero-backend ingestion via `public/__forms.html` (`name="contact"`, honeypots `_gotcha`, `company_fax`)
 
 ### Deployment Workflow
-Production deploys are automated via Netlify Git integration on pushes to `main`. Deploy previews are automatically spun up on `dev` or feature branches.
+Netlify deploys are served from `dev` (the active Netlify production branch for `https://fotispgr.netlify.app`), with `main` kept in commit parity via fast-forward promotions. Deploy previews are automatically spun up on feature branches.
 
 To test or deploy locally via Netlify CLI:
 ```bash
