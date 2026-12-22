@@ -2,7 +2,7 @@
 
 **Personal portfolio of Fotis Pastrakis** — Lead Product Designer & Systems Architect (10+ years experience specializing in health-tech, clinical UX, enterprise design systems, and Object-Oriented UX).
 
-Live architecture fusing **Astro 5 static generation**, **React 19 interactive islands**, **Framer Motion physics**, and an **authentic 1-Bit OS / EDGE design system**. Hosted on **Netlify Edge Network** backed by **Netlify Forms** and Git-integrated CI/CD.
+Live architecture fusing **Astro 5 static generation**, **React 19 interactive islands**, **Framer Motion physics**, and a **bordeaux neomorphic design system**. Hosted on **Netlify Edge Network** backed by **Netlify Forms** and Git-integrated CI/CD.
 
 ---
 
@@ -10,8 +10,8 @@ Live architecture fusing **Astro 5 static generation**, **React 19 interactive i
 
 - **Framework:** [Astro 5](https://astro.build/) (Static Site Generation with Content Layer & Zod Schema Validation)
 - **Interactive Islands:** [React 19](https://react.dev/) via `@astrojs/react` for telemetry, motion physics, and interactive controls
-- **Motion Engine:** [Framer Motion](https://www.framer.com/motion/) (Titlebar window dragging, magnetic pull CTAs, clip-path text reveals, and CRT glitch era transitions)
-- **Styling Paradigm:** Custom Atomic CSS (`tokens.css`, `atomic.css`, `global.css`) — **Zero Tailwind**, pure CSS variables and pixel-perfect 1-bit borders
+- **Motion Engine:** [Framer Motion](https://www.framer.com/motion/) (Magnetic pull CTAs, clip-path text reveals, and interactive island transitions)
+- **Styling Paradigm:** Custom CSS tokens (`tokens.css`, `atomic.css`, `global.css`) — **Zero Tailwind**, soft paired shadows, recessed controls, and editorial typography
 - **Hosting & CDN:** [Netlify](https://www.netlify.com/) (`netlify.toml`) with global edge propagation
 - **Form Ingestion:** [Netlify Forms](https://docs.netlify.com/forms/setup/) (Zero-backend build-time detection + spam honeypots)
 - **Security & Caching:** Strict HTTP security headers + 1-year immutable caching for build assets
@@ -72,12 +72,10 @@ The CLI interactively:
 ## 🕹️ Interactive Controls & Telemetry
 
 ### Keyboard Shortcuts
-- **`Shift + Alt + E`**: Toggle Era between **Modern 2026** (Crimson `#EE2626` / Obsidian `#080303`) and **Vintage 1984** (Amber `#FFB000` / Monochrome CRT) with hardware CRT glitch sweep.
 - **`Shift + Alt + D`**: Toggle System Diagnostic HUD overlay.
-- **`Shift + Alt + W`**: Reset draggable desktop windows back to their default viewport positions.
 
 ### Motion & UI Paradigms
-- **Draggable OS Windows (`DesktopWindow.astro` + `DraggableFrame.tsx`):** Windows support titlebar-only dragging with click-to-front z-index elevation. Automatically disabled on mobile viewports (`< 768px`) and when `prefers-reduced-motion` is enabled to preserve native touch scrolling.
+- **Editorial Cards (`DesktopWindow.astro`):** Static content surfaces use in-body editorial headings and soft raised shadows; form controls use recessed surfaces.
 - **Magnetic Buttons (`MagneticTarget.tsx`):** Lightweight spring physics attract key primary CTAs toward the user cursor.
 - **Split Button Island (`SplitButton.tsx`):** Primary action anchor coupled with an attached dropdown for LinkedIn profile navigation, email copying to clipboard, and deep links.
 - **Telemetry Radar (`EdgeLottie.tsx`):** Orbital telemetry HUD locked to Fotis's coordinates in Thessaloniki (`40.64° N, 22.94° E`).
@@ -86,27 +84,22 @@ The CLI interactively:
 
 ## 🎨 Design System & Palette
 
-### Modern 2026 Era (Default)
+### Bordeaux Neomorphism
 | Token | Hex | Role |
 |---|---|---|
-| `--color-bg` | `#080303` | Obsidian Canvas |
-| `--color-surface` | `#120608` | Window Surface |
-| `--color-border` | `#261014` | Muted 1-Bit Framing |
-| `--color-accent` | `#EE2626` | Scarlet Red Accent |
-| `--color-text` | `#F4F4F5` | Primary High-Contrast Text |
-| `--color-text-muted` | `#A1A1AA` | Secondary Metadata |
+| `--color-bg` | `#100307` | Bordeaux canvas |
+| `--color-surface` | `#1A080D` | Card surface |
+| `--color-surface-sunken` | `#0D0307` | Recessed control surface |
+| `--color-accent` | `#FF2450` | Crimson accent |
+| `--color-text-main` | `#FFF1F3` | Primary text |
+| `--color-text-muted` | `#C9A6AE` | Secondary text |
 
-### Vintage 1984 Era (`data-era="1984"`)
-| Token | Hex | Role |
-|---|---|---|
-| `--color-bg` | `#111111` | Monochromatic Phosphor Canvas |
-| `--color-accent` | `#FFB000` | Vintage Amber Glow |
-| `--color-border` | `#444444` | High-Contrast Wireframe |
+Raised and inset shadows are defined by `--shadow-raised`, `--shadow-raised-small`, and `--shadow-inset` in `src/styles/tokens.css`.
 
 ### Typography Stack
-- **Display / Headings:** `TT Supermolot Neue`, sans-serif
-- **Body / Paragraphs:** `Manrope`, sans-serif
-- **System / Telemetry:** `JetBrains Mono`, monospace
+- **Display / Headings:** Instrument Serif
+- **Body / Paragraphs:** Instrument Sans
+- **System / Telemetry:** Source Code Pro
 
 ---
 

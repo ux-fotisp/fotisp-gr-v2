@@ -1,39 +1,25 @@
 ---
 // src/components/CaseStudyDiagram.astro
-// Theme-Reactive SVG Technical Architectural Schematics
-// Clean vector line-work using currentColor, var(--color-accent), and var(--border-1bit)
-// Automatically inverts under html[data-era="1984"]
+// SVG technical architecture diagrams
 
 interface Props {
   id: string; // 'medipulse' | 'aethra' | 'healthpulse' | 'food-we-love'
-  title?: string;
-  figureTag?: string;
   class?: string;
 }
 
 const {
   id,
-  title = 'System Architecture Schematic',
-  figureTag = 'Diag. 01',
   class: className = '',
 } = Astro.props;
 
 const slug = id.replace(/\.mdx?$/, '');
 ---
 
-<figure class:list={['cs-diagram u-window u-border-1bit', className]} aria-label={`${title} (${figureTag})`}>
-  <div class="cs-diagram__titlebar u-window-titlebar">
-    <div class="cs-diagram__controls" aria-hidden="true">
-      <span class="cs-diagram__btn cs-diagram__btn--close"></span>
-      <span class="cs-diagram__btn cs-diagram__btn--min"></span>
-    </div>
-    <span class="cs-diagram__title u-mono u-text-xs u-truncate">
-      schematic_{slug}.svg · 800×400 CAD_SPEC
-    </span>
-    <span class="cs-diagram__tag u-mono u-text-xs u-text-accent">
-      {figureTag}
-    </span>
-  </div>
+<figure
+  class:list={['cs-diagram', className]}
+  aria-labelledby={`${slug}-diagram-heading`}
+>
+  <h3 id={`${slug}-diagram-heading`} class="cs-diagram__heading">System architecture</h3>
 
   <div class="cs-diagram__canvas-wrap">
     {slug === 'medipulse' && (
@@ -341,10 +327,6 @@ const slug = id.replace(/\.mdx?$/, '');
     )}
   </div>
 
-  <figcaption class="cs-diagram__caption u-mono u-text-xs u-text-faint u-border-1bit-top">
-    <span>SYSTEM ARCHITECTURE SPECIFICATION · {slug.toUpperCase()}</span>
-    <span>THEME-REACTIVE VECTOR (CURRENTCOLOR / ACCENT)</span>
-  </figcaption>
 </figure>
 
 <style>
@@ -352,43 +334,28 @@ const slug = id.replace(/\.mdx?$/, '');
     display: flex;
     flex-direction: column;
     background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
     margin-block: var(--space-8);
+    box-shadow: var(--shadow-raised-small);
   }
 
-  .cs-diagram__titlebar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-2) var(--space-4);
-    background-color: var(--color-surface-sunken);
-    border-bottom: var(--border-1bit);
-    gap: var(--space-2);
-  }
-
-  .cs-diagram__controls {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .cs-diagram__btn {
-    width: 8px;
-    height: 8px;
-    border: 1px solid var(--color-border);
-    display: block;
-  }
-  .cs-diagram__btn--close { background-color: var(--color-accent); }
-  .cs-diagram__btn--min { background-color: transparent; }
-
-  .cs-diagram__title {
-    flex: 1;
-    color: var(--color-text-muted);
+  .cs-diagram__heading {
+    margin: 0;
+    padding: var(--space-4) var(--space-5) 0;
+    color: var(--color-text-main);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-regular);
   }
 
   .cs-diagram__canvas-wrap {
     padding: var(--space-4);
     overflow-x: auto;
-    background-color: var(--color-surface);
+    background-color: var(--color-surface-sunken);
+    box-shadow: var(--shadow-inset);
+    margin: var(--space-4);
+    border-radius: var(--radius-subtle);
   }
 
   .cs-diagram__svg {
@@ -397,15 +364,5 @@ const slug = id.replace(/\.mdx?$/, '');
     display: block;
     max-height: 420px;
     color: var(--color-text);
-  }
-
-  .cs-diagram__caption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-2) var(--space-4);
-    background-color: var(--color-surface-sunken);
-    flex-wrap: wrap;
-    gap: var(--space-2);
   }
 </style>

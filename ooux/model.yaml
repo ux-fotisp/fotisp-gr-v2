@@ -11,14 +11,6 @@ system:
   name: "Fotis Pastrakis Systems & Portfolio"
   domain: "fotisp.gr"
   architecture_pattern: "Static Generation (SSG) with Netlify Forms & Edge Delivery"
-  era_modes:
-    - id: "2026"
-      label: "Swiss Contemporary Precision (Obsidian #080303 & Crimson #EE2626)"
-      typography: "Newsreader / Space Grotesk / JetBrains Mono"
-    - id: "1984"
-      label: "Macintosh 1-Bit OS Dithering (Threshold Monochrome Matrix)"
-      typography: "Chicago / Monaco / 1-Bit Vector Bitmaps"
-
 # ------------------------------------------------------------------------------
 # CORE OBJECT INVENTORY (NOUNS)
 # ------------------------------------------------------------------------------
@@ -36,9 +28,8 @@ objects:
       UX research, system architecture, and interface design engagement across high-stakes
       domains (healthcare, civic telemetry, e-commerce, enterprise platforms).
     desktop_metaphor:
-      type: "Executable Document File (.app / .doc)"
-      icon: "window-blueprint"
-      titlebar: "{id}.app"
+      type: "Editorial case study card"
+      icon: "architecture-blueprint"
     cardinality_mcsfd:
       in_system: "Finite (4 flagship studies)"
       per_user: "Read-only shared public record"
@@ -93,9 +84,6 @@ objects:
         - action: "Inspect Case Study"
           target: "/work/{id}"
           intent: "Full architectural breakdown reading"
-        - action: "Toggle 1984 Dither Mode"
-          target: "Client DOM data-era toggle"
-          intent: "Inspect 1-bit high-contrast schematic rendering"
         - action: "Initiate Scoped Inquiry"
           target: "/#contact-drawer?service={first_service_id}"
           intent: "Engage Fotis for similar domain scope"
@@ -116,9 +104,8 @@ objects:
       co-authored by Fotis Pastrakis, validated with permanent DOI and indexed in MDPI,
       Scopus, or IEEE.
     desktop_metaphor:
-      type: "Academic Volume Reference (.pdf / .ref)"
+      type: "Academic citation card"
       icon: "paper-scroll"
-      titlebar: "reference_{venue}_{year}.pdf"
     cardinality_mcsfd:
       in_system: "Finite (4 verified MDPI papers: 2026, 2025, 2024, 2023)"
       per_user: "Read-only public citations"
@@ -170,9 +157,8 @@ objects:
       A structured consulting offering, advisory engagement, or architectural capability
       offered by Fotis Pastrakis to enterprise, clinical, and high-growth organizations.
     desktop_metaphor:
-      type: "System Daemon / Capability Module (.service / .dylib)"
+      type: "Editorial capability card"
       icon: "cpu-chip"
-      titlebar: "service_{id}.daemon"
     cardinality_mcsfd:
       in_system: "Finite (3 core offerings: ux-research | design-systems | ux-strategy)"
       per_user: "Read-only engagement offerings"
@@ -220,9 +206,8 @@ objects:
       (recruiter, founder, academic collaborator) through Netlify Forms
       to Fotis Pastrakis, validated via anti-bot honeypots.
     desktop_metaphor:
-      type: "Terminal Socket Packet (tty0 / console_inquiry.sh)"
+      type: "Contact form"
       icon: "network-packet"
-      titlebar: "packet_dispatch.log"
     cardinality_mcsfd:
       in_system: "Unbounded (Netlify Forms submissions)"
       per_user: "Submission queue"
@@ -278,9 +263,8 @@ objects:
       advisory leaders at global enterprise organizations (Pfizer, Deloitte) confirming
       Fotis Pastrakis's architectural rigor, systems leadership, and UX execution.
     desktop_metaphor:
-      type: "Cryptographic Signature Certificate (.sig / .cert)"
+      type: "Editorial endorsement card"
       icon: "key-certificate"
-      titlebar: "{id}_endorsement.sig"
     cardinality_mcsfd:
       in_system: "Finite (3 verified leadership endorsements: deloitte-greece | deloitte-finland | pfizer)"
       per_user: "Read-only verified public credentials"
@@ -355,17 +339,14 @@ matrix:
 # ------------------------------------------------------------------------------
 react_islands:
   - component: "src/components/EdgeLottie.tsx"
-    purpose: "Lottie animation wrapper with 1-bit Macintosh dither fallback & Thessaloniki orbital radar HUD"
+    purpose: "Lottie animation wrapper with responsive Thessaloniki orbital radar HUD fallback"
     lifecycle: "client:visible"
   - component: "src/components/SplitButton.tsx"
     purpose: "Interactive primary action button with attached dropdown toggle, live [COPIED] feedback, and keyboard accessibility"
     lifecycle: "client:load / client:visible"
-  - component: "src/components/DraggableFrame.tsx"
-    purpose: "1-bit OS window draggable container with titlebar handle, click-to-front z-index, and mobile viewport guards"
-    lifecycle: "client:idle"
   - component: "src/components/MagneticTarget.tsx"
     purpose: "Tactile spring-physics CTA magnetic pull respecting reduced motion"
     lifecycle: "client:load / client:visible"
   - component: "src/components/SystemBar.tsx"
-    purpose: "Fixed header navigation aligned to Figma v2 with era switcher (Shift+Alt+E), diagnostic trigger (Shift+Alt+D), and window reset (Shift+Alt+W)"
+    purpose: "Fixed navigation with diagnostic trigger (Shift+Alt+D)"
     lifecycle: "client:load"

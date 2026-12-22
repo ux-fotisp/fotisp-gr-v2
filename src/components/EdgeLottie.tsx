@@ -1,18 +1,15 @@
 /**
  * EdgeLottie.tsx — EDGE Design System Lottie Animation & Celestial Radar Wrapper
- * React 19 island integrating @lottiefiles/dotlottie-react with 1-Bit Macintosh Dithering.
+ * React island integrating @lottiefiles/dotlottie-react.
  *
  * Requirements:
  * - Wrap <DotLottieReact> inside a responsive container.
- * - Detect era from document.documentElement.dataset.era ('1984' | '2026').
- * - Dynamically listen to 'era-changed' and 'astro:after-swap' events.
- * - When era is '1984', apply `filter: url(#dither-1bit); image-rendering: pixelated;`.
  * - Handle container resizing gracefully with auto-resizing canvas and responsive constraints.
  * - Provide a bespoke celestial orbital radar fallback (matching EDGE design system HUD)
  *   when src/data is omitted or loading.
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 export interface EdgeLottieProps {
@@ -53,45 +50,6 @@ export default function EdgeLottie({
   height = '100%',
   fallbackText = '[ ORBITAL_RADAR // THESSALONIKI_NODE: 40.64° N, 22.94° E ]',
 }: EdgeLottieProps) {
-  const [era, setEra] = useState<'1984' | '2026'>('2026');
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Synchronize era state with document element and navigation lifecycle
-  useEffect(() => {
-
-    const syncEra = () => {
-      if (typeof document !== 'undefined') {
-        const current = (document.documentElement.dataset.era as '1984' | '2026') || '2026';
-        setEra(current);
-      }
-    };
-
-    syncEra();
-
-    const handleEraChanged = (e: Event) => {
-      const customEvt = e as CustomEvent<{ era?: '1984' | '2026' }>;
-      if (customEvt.detail?.era) {
-        setEra(customEvt.detail.era);
-      } else {
-        syncEra();
-      }
-    };
-
-    const handleAfterSwap = () => {
-      syncEra();
-    };
-
-    window.addEventListener('era-changed', handleEraChanged);
-    document.addEventListener('astro:after-swap', handleAfterSwap);
-
-    return () => {
-      window.removeEventListener('era-changed', handleEraChanged);
-      document.removeEventListener('astro:after-swap', handleAfterSwap);
-    };
-  }, []);
-
-  const isDithered = era === '1984';
-
   const wrapperStyle: React.CSSProperties = {
     position: 'relative',
     display: 'flex',
@@ -99,17 +57,12 @@ export default function EdgeLottie({
     justifyContent: 'center',
     width: width,
     height: height,
-    filter: isDithered ? 'url(#dither-1bit)' : 'none',
-    imageRendering: isDithered ? 'pixelated' : 'auto',
-    transition: 'filter 0.15s ease',
     overflow: 'hidden',
     ...style,
   };
 
   return (
     <div
-      ref={containerRef}
-      data-era={era}
       className={`edge-lottie-wrapper ${className}`}
       style={wrapperStyle}
       role="figure"
@@ -145,53 +98,53 @@ export default function EdgeLottie({
             <defs>
               {/* Radar sweep gradient */}
               <radialGradient id="radarSweep" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#EE2626" stopOpacity="0.35" />
-                <stop offset="70%" stopColor="#EE2626" stopOpacity="0.08" />
-                <stop offset="100%" stopColor="#080303" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.35" />
+                <stop offset="70%" stopColor="var(--color-accent)" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="var(--color-bg)" stopOpacity="0" />
               </radialGradient>
             </defs>
 
             {/* Background ambient field */}
-            <circle cx="100" cy="100" r="92" fill="#080303" />
+            <circle cx="100" cy="100" r="92" fill="var(--color-bg)" />
 
             {/* Concentric Range Rings */}
-            <circle cx="100" cy="100" r="24" fill="none" stroke="#EE2626" strokeWidth="0.8" strokeOpacity="0.4" />
-            <circle cx="100" cy="100" r="50" fill="none" stroke="#EE2626" strokeWidth="0.8" strokeOpacity="0.5" strokeDasharray="3 3" />
-            <circle cx="100" cy="100" r="76" fill="none" stroke="#EE2626" strokeWidth="1" strokeOpacity="0.6" />
-            <circle cx="100" cy="100" r="92" fill="none" stroke="#EE2626" strokeWidth="1.2" strokeOpacity="0.8" />
+            <circle cx="100" cy="100" r="24" fill="none" stroke="var(--color-accent)" strokeWidth="0.8" strokeOpacity="0.4" />
+            <circle cx="100" cy="100" r="50" fill="none" stroke="var(--color-accent)" strokeWidth="0.8" strokeOpacity="0.5" strokeDasharray="3 3" />
+            <circle cx="100" cy="100" r="76" fill="none" stroke="var(--color-accent)" strokeWidth="1" strokeOpacity="0.6" />
+            <circle cx="100" cy="100" r="92" fill="none" stroke="var(--color-accent)" strokeWidth="1.2" strokeOpacity="0.8" />
 
             {/* Polar Axes & Coordinates */}
-            <line x1="8" y1="100" x2="192" y2="100" stroke="#EE2626" strokeWidth="0.7" strokeOpacity="0.4" />
-            <line x1="100" y1="8" x2="100" y2="192" stroke="#EE2626" strokeWidth="0.7" strokeOpacity="0.4" />
-            <line x1="36" y1="36" x2="164" y2="164" stroke="#EE2626" strokeWidth="0.5" strokeOpacity="0.25" strokeDasharray="2 4" />
-            <line x1="36" y1="164" x2="164" y2="36" stroke="#EE2626" strokeWidth="0.5" strokeOpacity="0.25" strokeDasharray="2 4" />
+            <line x1="8" y1="100" x2="192" y2="100" stroke="var(--color-accent)" strokeWidth="0.7" strokeOpacity="0.4" />
+            <line x1="100" y1="8" x2="100" y2="192" stroke="var(--color-accent)" strokeWidth="0.7" strokeOpacity="0.4" />
+            <line x1="36" y1="36" x2="164" y2="164" stroke="var(--color-accent)" strokeWidth="0.5" strokeOpacity="0.25" strokeDasharray="2 4" />
+            <line x1="36" y1="164" x2="164" y2="36" stroke="var(--color-accent)" strokeWidth="0.5" strokeOpacity="0.25" strokeDasharray="2 4" />
 
             {/* Axis Tick Marks */}
-            <line x1="100" y1="12" x2="104" y2="12" stroke="#EE2626" strokeWidth="1" />
-            <line x1="100" y1="188" x2="104" y2="188" stroke="#EE2626" strokeWidth="1" />
-            <line x1="12" y1="100" x2="12" y2="104" stroke="#EE2626" strokeWidth="1" />
-            <line x1="188" y1="100" x2="188" y2="104" stroke="#EE2626" strokeWidth="1" />
+            <line x1="100" y1="12" x2="104" y2="12" stroke="var(--color-accent)" strokeWidth="1" />
+            <line x1="100" y1="188" x2="104" y2="188" stroke="var(--color-accent)" strokeWidth="1" />
+            <line x1="12" y1="100" x2="12" y2="104" stroke="var(--color-accent)" strokeWidth="1" />
+            <line x1="188" y1="100" x2="188" y2="104" stroke="var(--color-accent)" strokeWidth="1" />
 
             {/* Rotating Radar Sweep Line */}
             <g className="edge-lottie-radar__sweep">
-              <line x1="100" y1="100" x2="192" y2="100" stroke="#EE2626" strokeWidth="1.5" strokeOpacity="0.9" />
+              <line x1="100" y1="100" x2="192" y2="100" stroke="var(--color-accent)" strokeWidth="1.5" strokeOpacity="0.9" />
               <path d="M 100 100 L 192 100 A 92 92 0 0 0 165 35 Z" fill="url(#radarSweep)" opacity="0.6" />
             </g>
 
             {/* Orbiting Telemetry Nodes */}
             <g className="edge-lottie-radar__orbits">
               {/* Outer orbit node */}
-              <circle cx="158" cy="74" r="3.5" fill="#EE2626" />
-              <circle cx="158" cy="74" r="7" fill="none" stroke="#EE2626" strokeWidth="0.75" strokeDasharray="2 2" />
+              <circle cx="158" cy="74" r="3.5" fill="var(--color-accent)" />
+              <circle cx="158" cy="74" r="7" fill="none" stroke="var(--color-accent)" strokeWidth="0.75" strokeDasharray="2 2" />
               {/* Mid orbit node */}
-              <circle cx="65" cy="135" r="3" fill="#EE2626" />
+              <circle cx="65" cy="135" r="3" fill="var(--color-accent)" />
               {/* Inner orbit node */}
-              <circle cx="118" cy="86" r="2.5" fill="#EE2626" />
+              <circle cx="118" cy="86" r="2.5" fill="var(--color-accent)" />
             </g>
 
             {/* Central Core Pulse */}
-            <circle cx="100" cy="100" r="5" fill="#EE2626" />
-            <circle cx="100" cy="100" r="10" fill="none" stroke="#EE2626" strokeWidth="0.8" className="edge-lottie-radar__pulse" />
+            <circle cx="100" cy="100" r="5" fill="var(--color-accent)" />
+            <circle cx="100" cy="100" r="10" fill="none" stroke="var(--color-accent)" strokeWidth="0.8" className="edge-lottie-radar__pulse" />
           </svg>
 
           <span className="edge-lottie-radar__caption u-mono u-text-xs u-text-accent">
@@ -203,11 +156,6 @@ export default function EdgeLottie({
       <style>{`
         .edge-lottie-wrapper {
           user-select: none;
-        }
-
-        .edge-lottie-wrapper[data-era="1984"] {
-          filter: url(#dither-1bit) !important;
-          image-rendering: pixelated !important;
         }
 
         .edge-lottie-wrapper canvas {

@@ -1,11 +1,10 @@
 /**
- * Shared navigation island. Keep route, section-scroll, era-toggle, and
- * diagnostic behavior here; visual styling lives in systembar.css.
+ * Shared navigation island. Keep route, section-scroll, and diagnostic
+ * behavior here; visual styling lives in systembar.css.
  */
 
 import { useState, useEffect, useCallback } from 'react';
 import { clsx } from 'clsx';
-import { motion, AnimatePresence } from 'framer-motion';
 import { siteConfig } from '../config/site';
 
 function isInteractiveElement(el: Element | null): boolean {
@@ -20,92 +19,28 @@ function isInteractiveElement(el: Element | null): boolean {
 }
 
 export default function SystemBar() {
-  const [era, setEra] = useState<'2026' | '1984'>('2026');
   const [activeSection, setActiveSection] = useState<'work' | 'research' | 'architecture' | 'about'>('work');
-  const [isGlitching, setIsGlitching] = useState(false);
-
-  // Sync era state from DOM and localStorage
-  const syncEra = useCallback(() => {
-    if (typeof document === 'undefined') return;
-    const current = (document.documentElement.dataset.era as '1984' | '2026') || '2026';
-    setEra(current);
-  }, []);
-
-  useEffect(() => {
-    const stored = (localStorage.getItem('fotisp-era') as '1984' | '2026' | null) || '2026';
-    setEra(stored);
-    document.documentElement.dataset.era = stored;
-
-    document.addEventListener('astro:after-swap', syncEra);
-    document.addEventListener('astro:page-load', syncEra);
-    return () => {
-      document.removeEventListener('astro:after-swap', syncEra);
-      document.removeEventListener('astro:page-load', syncEra);
-    };
-  }, [syncEra]);
-
-  // Era toggle handler with glitch overlay
-  const toggleEra = useCallback(() => {
-    const next = era === '2026' ? '1984' : '2026';
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      setEra(next);
-      document.documentElement.dataset.era = next;
-      localStorage.setItem('fotisp-era', next);
-      window.dispatchEvent(new CustomEvent('era-changed', { detail: { era: next } }));
-      return;
-    }
-
-    setIsGlitching(true);
-
-    setTimeout(() => {
-      setEra(next);
-      document.documentElement.dataset.era = next;
-      localStorage.setItem('fotisp-era', next);
-      window.dispatchEvent(new CustomEvent('era-changed', { detail: { era: next } }));
-    }, 150);
-
-    setTimeout(() => {
-      setIsGlitching(false);
-    }, 300);
-  }, [era]);
 
   // Diagnostic trigger handler
   const triggerDiagnostic = useCallback(() => {
     window.dispatchEvent(new CustomEvent('open-webdrift-installer'));
   }, []);
 
-  // Global Keyboard Shortcuts: Shift+Alt+E, Shift+Alt+D & Shift+Alt+W
+  // Global keyboard shortcut: Shift+Alt+D
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (isInteractiveElement(document.activeElement)) return;
-
-      // Shift+Alt+E: Toggle 1984 / 2026 era mode
-      if (e.shiftKey && e.altKey && (e.key === 'E' || e.key === 'e')) {
-        e.preventDefault();
-        toggleEra();
-      }
 
       // Shift+Alt+D: Trigger diagnostic
       if (e.shiftKey && e.altKey && (e.key === 'D' || e.key === 'd')) {
         e.preventDefault();
         triggerDiagnostic();
       }
-
-      // Shift+Alt+W: Reset window positions
-      if (e.shiftKey && e.altKey && (e.key === 'W' || e.key === 'w')) {
-        e.preventDefault();
-        window.dispatchEvent(new CustomEvent('reset-windows'));
-      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [toggleEra, triggerDiagnostic]);
+  }, [triggerDiagnostic]);
 
   // Section observer to update active nav pill
   useEffect(() => {
@@ -200,25 +135,6 @@ export default function SystemBar() {
 
   return (
     <>
-      {/* Glitch Overlay for Hardware Era Switch */}
-      <AnimatePresence>
-        {isGlitching && (
-          <motion.div
-            key="era-glitch-overlay"
-            className="era-glitch-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.08 }}
-            aria-hidden="true"
-          >
-            <div className="era-glitch-scanlines" />
-            <div className="era-glitch-noise" />
-            <div className="era-glitch-flash" />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <header className="systembar" role="banner" aria-label="System floating navigation" data-node-id="7:54">
         <div className="systembar__inner" data-node-id="7:55">
           {/* Identity & Brand (data-node-id="7:56") */}
@@ -272,20 +188,8 @@ export default function SystemBar() {
               </span>
             </a>
 
-            {/* Compact Era & Diagnostic Controls */}
+            {/* Diagnostic control */}
             <div className="systembar__utilities" aria-label="System utilities">
-              <button
-                type="button"
-                className="systembar__era-btn"
-                onClick={toggleEra}
-                aria-label={`Toggle era: current ${era} (Shift+Alt+E)`}
-                title={`Switch era to ${era === '2026' ? '1984' : '2026'} (Shift+Alt+E)`}
-              >
-                <span className={clsx('systembar__era-opt', era === '2026' && 'is-active')}>2026</span>
-                <span className="systembar__era-sep">/</span>
-                <span className={clsx('systembar__era-opt', era === '1984' && 'is-active')}>1984</span>
-              </button>
-
               <button
                 type="button"
                 className="systembar__diag-btn"

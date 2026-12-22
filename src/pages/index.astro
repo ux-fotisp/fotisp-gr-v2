@@ -346,21 +346,11 @@ const indexSchema = [
     <!-- ── SECTION 6: TERMINAL CONTACT DRAWER & MINIMAL FOOTER ──────── -->
     <section class="section-contact u-container" id="contact-drawer" tabindex="-1" aria-labelledby="contact-heading">
       <div class="terminal-card">
-        <div class="terminal-card__header">
-          <div class="terminal-header__left">
-            <span class="terminal-badge">tty0 // INQUIRY SOCKET</span>
-            <span class="terminal-title">console_inquiry.sh</span>
-          </div>
-          <span class="terminal-coords">
-            Node: {siteConfig.brand.coordinates.label} [{siteConfig.brand.coordinates.lat}, {siteConfig.brand.coordinates.lng}]
-          </span>
-        </div>
-
         <div class="terminal-body">
-          <div class="terminal-banner">
-            <span class="terminal-banner__accent">{siteConfig.contactDrawer.title}</span>
-            <span class="terminal-banner__sub">{siteConfig.contactDrawer.subtitle}</span>
-          </div>
+          <header class="terminal-banner">
+            <h2 id="contact-heading" class="terminal-banner__accent">{siteConfig.contactDrawer.title}</h2>
+            <p class="terminal-banner__sub">{siteConfig.contactDrawer.subtitle}</p>
+          </header>
 
           <form
             class="terminal-form"
@@ -469,9 +459,6 @@ const indexSchema = [
           >
             LinkedIn
           </a>
-          <button type="button" class="footer-btn" id="footerEraToggle">
-            1984 Mode (⇧⌥E)
-          </button>
           <button type="button" class="footer-btn" id="footerDiagToggle">
             Diagnostic (⇧⌥D)
           </button>
@@ -518,19 +505,7 @@ const indexSchema = [
       });
     }
 
-    // 3. Footer Era Toggle and Diagnostic Buttons
-    const footerEra = document.getElementById('footerEraToggle');
-    if (footerEra && footerEra.dataset.listener !== 'true') {
-      footerEra.dataset.listener = 'true';
-      footerEra.addEventListener('click', () => {
-        const cur = document.documentElement.dataset.era || '2026';
-        const next = cur === '2026' ? '1984' : '2026';
-        document.documentElement.dataset.era = next;
-        localStorage.setItem('fotisp-era', next);
-        window.dispatchEvent(new CustomEvent('era-changed', { detail: { era: next } }));
-      });
-    }
-
+    // 3. Diagnostic button
     const footerDiag = document.getElementById('footerDiagToggle');
     if (footerDiag && footerDiag.dataset.listener !== 'true') {
       footerDiag.dataset.listener = 'true';
@@ -751,8 +726,7 @@ const indexSchema = [
     flex-direction: column;
     gap: 1rem;
     position: relative;
-    backdrop-filter: blur(12px);
-    box-shadow: var(--shadow-panel);
+    box-shadow: var(--shadow-raised);
   }
 
   .hud-bento__header {
@@ -818,7 +792,7 @@ const indexSchema = [
     border-radius: var(--radius-bento);
     padding-block: 1.5rem;
     padding-inline: 1.5rem;
-    box-shadow: var(--shadow-panel);
+    box-shadow: var(--shadow-raised);
   }
 
   @media (max-width: 640px) {
@@ -941,7 +915,6 @@ const indexSchema = [
     flex-direction: column;
     justify-content: space-between;
     gap: 1.25rem;
-    backdrop-filter: blur(12px);
     transition: border-color 220ms ease, opacity 220ms ease, filter 220ms ease;
     box-sizing: border-box;
   }
@@ -1391,45 +1364,6 @@ const indexSchema = [
     overflow: hidden;
   }
 
-  .terminal-card__header {
-    background: rgba(255, 255, 255, 0.02);
-    border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
-    padding: 0.85rem 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .terminal-header__left {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .terminal-badge {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.68rem;
-    color: var(--color-accent, #ee2626);
-    background: rgba(238, 38, 38, 0.1);
-    border: 1px solid rgba(238, 38, 38, 0.3);
-    border-radius: var(--radius-subtle, 6px);
-    padding: 0.15rem 0.5rem;
-  }
-
-  .terminal-title {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.78rem;
-    color: #f4f4f5;
-  }
-
-  .terminal-coords {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.68rem;
-    color: var(--color-text-faint, #71717a);
-  }
-
   .terminal-body {
     padding: 1.5rem;
     display: flex;
@@ -1444,15 +1378,17 @@ const indexSchema = [
   }
 
   .terminal-banner__accent {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--color-accent, #ee2626);
+    margin: 0;
+    color: var(--color-text-main);
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-tight);
   }
 
   .terminal-banner__sub {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.74rem;
+    margin: 0;
+    font-size: var(--text-base);
     color: var(--color-text-muted, #a1a1aa);
   }
 
@@ -1630,43 +1566,4 @@ const indexSchema = [
     display: none !important;
   }
 
-  /* ── 1984 ERA RETRO OVERRIDES ──────────────────────────────────── */
-  :global(html[data-era="1984"]) .hero-hud-bento,
-  :global(html[data-era="1984"]) .bento-card,
-  :global(html[data-era="1984"]) .executive-bio-banner,
-  :global(html[data-era="1984"]) .terminal-card,
-  :global(html[data-era="1984"]) .methodology-pillar-card,
-  :global(html[data-era="1984"]) .btn-hero-primary,
-  :global(html[data-era="1984"]) .btn-hero-secondary,
-  :global(html[data-era="1984"]) .btn-bio-cta,
-  :global(html[data-era="1984"]) .btn-copy-email,
-  :global(html[data-era="1984"]) .btn-transmit,
-  :global(html[data-era="1984"]) .btn-all-writing,
-  :global(html[data-era="1984"]) .bento-filters,
-  :global(html[data-era="1984"]) .filter-pill,
-  :global(html[data-era="1984"]) .research-citation-pill,
-  :global(html[data-era="1984"]) .research-preprint-badge,
-  :global(html[data-era="1984"]) .pillar-node-badge,
-  :global(html[data-era="1984"]) .bento-tag,
-  :global(html[data-era="1984"]) .form-control {
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    border-color: #ee2626 !important;
-  }
-
-  :global(html[data-era="1984"]) .hero-hud-bento,
-  :global(html[data-era="1984"]) .bento-card,
-  :global(html[data-era="1984"]) .methodology-pillar-card,
-  :global(html[data-era="1984"]) .terminal-card,
-  :global(html[data-era="1984"]) .executive-bio-banner {
-    background: #000000 !important;
-  }
-
-  :global(html[data-era="1984"]) .btn-hero-primary,
-  :global(html[data-era="1984"]) .btn-bio-cta,
-  :global(html[data-era="1984"]) .btn-transmit,
-  :global(html[data-era="1984"]) .filter-pill.is-active {
-    background: #ee2626 !important;
-    color: #000000 !important;
-  }
 </style>

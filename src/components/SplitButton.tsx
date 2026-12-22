@@ -4,10 +4,9 @@
  *
  * Requirements:
  * - Primary action button (`[ BOOK A CALL ]` by default) that scrolls to #contact-drawer and focuses contact-name.
- * - Secondary attached dropdown arrow (`[ v ]`) separated by a `--border-1bit` (`1px solid #EE2626`).
+ * - Secondary attached dropdown arrow (`[ v ]`) separated by a subtle accent border.
  * - Framer Motion dropdown animation (`animate={{ height: isOpen ? 'auto' : 0 }}`).
- * - Solid `#080303` background, `--color-accent` (`#EE2626`) text, and stark 1px crimson borders.
- * - Solid `#EE2626` hover state that inverts text color to `#080303` (Obsidian).
+ * - Bordeaux surfaces with a raised accent hover state.
  * - Dropdown items include `Copy Email (fotispastrakis@gmail.com)` with live `[ COPIED ]` feedback state.
  * - Keyboard navigation (Escape to close, Tab / arrow focus).
  */
@@ -188,7 +187,7 @@ export default function SplitButton({
         </button>
       )}
 
-      {/* Secondary Toggle ([ v ]) separated by 1px solid #EE2626 */}
+      {/* Secondary Toggle ([ v ]) */}
       <button
         ref={toggleRef}
         type="button"
@@ -263,7 +262,9 @@ export default function SplitButton({
       <style>{`
         .edge-split-btn-group {
           font-family: var(--font-mono);
-          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+          border-radius: var(--radius-pill);
+          box-shadow: var(--shadow-raised-small);
+          overflow: hidden;
         }
 
         .edge-split-btn {
@@ -272,9 +273,9 @@ export default function SplitButton({
           justify-content: center;
           height: 38px;
           padding: 0 var(--space-4);
-          background-color: #080303;
+          background-color: var(--color-surface-raised);
           color: var(--color-accent);
-          border: 1px solid var(--color-accent);
+          border: 1px solid var(--color-border-subtle);
           text-decoration: none;
           font-weight: var(--weight-bold);
           letter-spacing: var(--tracking-wide);
@@ -292,12 +293,11 @@ export default function SplitButton({
           border-left: 1px solid var(--color-accent);
         }
 
-        /* Solid #EE2626 hover state that inverts text color to #080303 */
         .edge-split-btn:hover,
         .edge-split-btn:focus-visible,
         .edge-split-btn--open {
-          background-color: #EE2626 !important;
-          color: #080303 !important;
+          background-color: var(--color-accent) !important;
+          color: var(--color-text-inverse) !important;
           outline: none;
         }
 
@@ -306,10 +306,11 @@ export default function SplitButton({
           top: calc(100% + 4px);
           left: 0;
           min-width: 280px;
-          background-color: #080303;
-          border: 1px solid var(--color-accent);
+          background-color: var(--color-surface-raised);
+          border: 1px solid var(--color-border-subtle);
+          border-radius: var(--radius-card);
           z-index: 1000;
-          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
+          box-shadow: var(--shadow-raised);
         }
 
         .edge-split-dropdown--right {
@@ -322,8 +323,8 @@ export default function SplitButton({
           align-items: center;
           justify-content: space-between;
           padding: 4px var(--space-3);
-          background-color: #0d0405;
-          border-bottom: 1px solid var(--color-accent);
+          background-color: var(--color-surface-sunken);
+          border-bottom: 1px solid var(--color-border-subtle);
           height: 24px;
         }
 
@@ -339,9 +340,9 @@ export default function SplitButton({
           justify-content: space-between;
           width: 100%;
           padding: var(--space-2) var(--space-3);
-          background: #080303;
+          background: var(--color-surface-raised);
           border: none;
-          color: #F4F4F5;
+          color: var(--color-text-main);
           cursor: pointer;
           text-align: left;
           transition: background-color 0.12s ease, color 0.12s ease;
@@ -350,8 +351,8 @@ export default function SplitButton({
         .edge-split-dropdown__item:hover,
         .edge-split-dropdown__item:focus-visible,
         .edge-split-dropdown__item--copied {
-          background-color: #EE2626 !important;
-          color: #080303 !important;
+          background-color: var(--color-accent) !important;
+          color: var(--color-text-inverse) !important;
           outline: none;
         }
 

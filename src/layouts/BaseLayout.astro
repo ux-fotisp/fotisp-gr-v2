@@ -7,7 +7,6 @@ import JsonLd from '../components/JsonLd.astro';
 import { siteConfig } from '../config/site';
 import '../styles/global.css';
 import '../styles/systembar.css';
-import '../styles/era-toggle.css';
 
 interface Props {
   title?: string;
@@ -117,31 +116,6 @@ const defaultSchema: Record<string, unknown>[] = [
   </head>
 
   <body>
-    <!-- SVG 1-Bit Macintosh Dithering Filter -->
-    <svg class="u-sr-only" aria-hidden="true" width="0" height="0">
-      <filter id="dither-1bit">
-        <feColorMatrix type="saturate" values="0" />
-        <feComponentTransfer>
-          <feFuncR type="discrete" tableValues="0 1" />
-          <feFuncG type="discrete" tableValues="0 1" />
-          <feFuncB type="discrete" tableValues="0 1" />
-        </feComponentTransfer>
-      </filter>
-    </svg>
-
-    <!-- Inline Script to Restore data-era across View Transitions -->
-    <script is:inline>
-      (function () {
-        function restoreEra() {
-          var era = localStorage.getItem('fotisp-era') || '2026';
-          document.documentElement.dataset.era = era;
-        }
-        restoreEra();
-        document.addEventListener('astro:after-swap', restoreEra);
-        document.addEventListener('astro:page-load', restoreEra);
-      })();
-    </script>
-
     <!-- Skip navigation — first focusable element -->
     <a href="#main-content" class="skip-link">Skip to content</a>
 

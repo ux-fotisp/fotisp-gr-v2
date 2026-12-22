@@ -8,11 +8,6 @@ import { getCollection } from 'astro:content';
 import { siteConfig } from '../config/site';
 
 const testimonials = await getCollection('testimonials');
-const testimonialBadgeMap: Record<string, string> = {
-  'pfizer': 'pfizer_endorsement.sig',
-  'deloitte-greece': 'deloitte_gr.sig',
-  'deloitte-finland': 'deloitte_fi.sig',
-};
 
 const careerSteps = [
   {
@@ -86,11 +81,6 @@ const careerSteps = [
       <!-- Left Column: Bio & Methodology -->
       <section class="about-bio">
         <DesktopWindow
-          title="executive_summary.txt"
-          fileBadge="bio.md"
-          figureTag="Fig. A1"
-          coordX={0.15}
-          coordY={0.88}
           padded
         >
           <div class="bio-content">
@@ -135,11 +125,7 @@ const careerSteps = [
       <!-- Right Column: Career Timeline -->
       <section class="about-timeline">
         <DesktopWindow
-          title="career_chronology.log"
-          fileBadge="timeline.json"
-          figureTag="Fig. A2"
-          coordX={0.85}
-          coordY={0.42}
+          heading="A career shaped by complex systems"
           padded
         >
           <div class="timeline-container">
@@ -173,13 +159,11 @@ const careerSteps = [
       </header>
 
       <div class="testimonials-grid">
-        {testimonials.map((t: any, idx: number) => {
-          const fileTitle = testimonialBadgeMap[t.id] || `${t.id.replace(/-/g, '_')}.sig`;
+        {testimonials.map((t: any) => {
           return (
             <DesktopWindow
-              title={fileTitle}
-              fileBadge={`REF 0${idx + 1}`}
-              figureTag={`Sig. 0${idx + 1}`}
+              heading={t.data.author}
+              headingLevel={3}
               padded
             >
               <div class="testimonial-card">
@@ -187,9 +171,6 @@ const careerSteps = [
                   "{t.data.quote}"
                 </blockquote>
                 <div class="testimonial-author u-border-1bit-top">
-                  <div class="testimonial-author__name u-mono u-text-xs u-text-accent">
-                    {t.data.author}
-                  </div>
                   <div class="testimonial-author__role u-mono u-text-xs u-text-muted">
                     {t.data.role} · {t.data.company}
                   </div>
@@ -226,13 +207,10 @@ const careerSteps = [
     </section>
 
     <!-- Contact Drawer / Retro Terminal -->
-    <section class="contact-section" id="contact-drawer" tabindex="-1">
+    <section class="contact-section" id="contact-drawer" tabindex="-1" aria-labelledby="contact-heading">
       <DesktopWindow
-        title="console_contact.sh"
-        fileBadge="tty0"
-        figureTag="Terminal 01"
-        coordX={0.50}
-        coordY={0.50}
+        heading={siteConfig.contactDrawer.title}
+        headingId="contact-heading"
         padded
       >
         <div class="terminal-box">
@@ -803,15 +781,4 @@ const careerSteps = [
     color: #ffffff;
   }
 
-  [data-era="1984"] .crimson-bio-banner {
-    background: #000000 !important;
-    border: 1px solid #EE2626 !important;
-    border-radius: 0px !important;
-  }
-
-  [data-era="1984"] .btn-discovery-cta {
-    border-radius: 0px !important;
-    border-color: #EE2626 !important;
-    font-family: var(--font-mono) !important;
-  }
 </style>

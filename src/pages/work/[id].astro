@@ -1,6 +1,6 @@
 ---
 // src/pages/work/[id].astro
-// Dynamic case study reader — OS inspector window frame
+// Dynamic case study reader
 import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DesktopWindow from '../../components/DesktopWindow.astro';
@@ -91,12 +91,6 @@ const schema = [
   <!-- Main window -->
   <article class="case-article u-container">
     <DesktopWindow
-      title={d.title}
-      fileBadge={`${slug}.mdx`}
-      figureTag={d.figureTag ?? 'Fig. ??'}
-      coordX={0.70}
-      coordY={0.33}
-      scrollable={false}
       noPadding={true}
     >
       <!-- Article header (inside the window, before the body) -->
@@ -205,24 +199,24 @@ const schema = [
       <section class="case-schematic-section" aria-label="System Architecture Schematic">
         {d.diagramType === '3d' ? (
           <DesktopWindow
-            title={`cinematic_3d_infographic_${slug}.mesh`}
-            fileBadge="GLTF / 3D"
-            figureTag={d.figureTag ?? '3D. 01'}
+            heading="Cinematic 3D system architecture"
+            headingLevel={3}
+            padded
           >
             <div class="cinematic-3d-placeholder window-content">
               <div class="cinematic-3d-placeholder__canvas">
                 <svg viewBox="0 0 800 400" class="cinematic-3d-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Interactive Polygonal Architecture">
                   <defs>
                     <radialGradient id={`mesh-glow-${slug}`} cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#EE2626" stop-opacity="0.32" />
-                      <stop offset="60%" stop-color="#EE2626" stop-opacity="0.08" />
-                      <stop offset="100%" stop-color="#080303" stop-opacity="0" />
+                      <stop offset="0%" stop-color="var(--color-accent)" stop-opacity="0.32" />
+                      <stop offset="60%" stop-color="var(--color-accent)" stop-opacity="0.08" />
+                      <stop offset="100%" stop-color="var(--color-bg)" stop-opacity="0" />
                     </radialGradient>
                     <pattern id={`grid-dots-3d-${slug}`} width="20" height="20" patternUnits="userSpaceOnUse">
-                      <circle cx="2" cy="2" r="1" fill="#EE2626" fill-opacity="0.2" />
+                      <circle cx="2" cy="2" r="1" fill="var(--color-accent)" fill-opacity="0.2" />
                     </pattern>
                   </defs>
-                  <rect width="800" height="400" fill="#080303" />
+                  <rect width="800" height="400" fill="var(--color-bg)" />
                   <rect width="800" height="400" fill={`url(#grid-dots-3d-${slug})`} />
                   <circle cx="400" cy="200" r="180" fill={`url(#mesh-glow-${slug})`} />
 
@@ -261,14 +255,10 @@ const schema = [
                   <text x="630" y="375" font-family="monospace" font-size="9" fill="var(--color-accent)">[FPS: 60.0_STABLE]</text>
                 </svg>
               </div>
-              <figcaption class="cinematic-3d-caption u-mono u-text-xs u-border-1bit-top">
-                <span class="u-text-accent">CINEMATIC 3D INFOGRAPHIC MESH</span>
-                <span class="u-text-faint">EDGE DESIGN SYSTEM · ISOMETRIC SPATIAL VOLUME</span>
-              </figcaption>
             </div>
           </DesktopWindow>
         ) : (
-          <CaseStudyDiagram id={slug} figureTag={d.figureTag ?? 'Fig. 01'} />
+          <CaseStudyDiagram id={slug} />
         )}
       </section>
 
@@ -867,15 +857,4 @@ const schema = [
     color: #ffffff;
   }
 
-  [data-era="1984"] .crimson-bio-banner {
-    background: #000000 !important;
-    border: 1px solid #EE2626 !important;
-    border-radius: 0px !important;
-  }
-
-  [data-era="1984"] .btn-discovery-cta {
-    border-radius: 0px !important;
-    border-color: #EE2626 !important;
-    font-family: var(--font-mono) !important;
-  }
 </style>

@@ -18,8 +18,8 @@ const {
     { value: '8', label: 'Token tiers' },
     { value: '24', label: 'Validated objects' },
   ],
-  swatches = ['#FF3B4E', '#EE2626', '#F4F4F5', '#9E8E91', '#380F15'],
-  activeTokenTag = '--color-accent: #EE2626',
+  swatches = ['#FF5273', '#FF2450', '#FFF1F3', '#C9A6AE', '#210A11'],
+  activeTokenTag = '--color-accent: #FF2450',
 } = Astro.props;
 ---
 
@@ -186,15 +186,4 @@ const {
     color: #a1a1aa;
   }
 
-  :global(html[data-era='1984']) .swatch-widget,
-  :global(html[data-era='1984']) .token-box,
-  :global(html[data-era='1984']) .swatch-chip,
-  :global(html[data-era='1984']) .token-pill {
-    border-radius: 0 !important;
-  }
-
-  :global(html[data-era='1984']) .swatch-widget {
-    background: #000000;
-    border-color: #ee2626;
-  }
 </style>

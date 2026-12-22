@@ -1,6 +1,6 @@
 /* =================================================================
    tokens.css — Design System Custom Properties
-   fotisp.gr v2 | Bordeaux glass × crimson palette
+   fotisp.gr v2 | Bordeaux neomorphism × crimson palette
    Editorial display × 1-bit retro OS metaphor
    ================================================================= */
 
@@ -9,26 +9,26 @@
   /* Ground */
   --color-bg:              #100307;
   --color-surface:         #1A080D;
-  --color-surface-sunken:  #0C0205;
-  --color-surface-elevated:#260B13;
-  --color-surface-raised:  #2B0D16;
+  --color-surface-sunken:  #0D0307;
+  --color-surface-elevated:#210A11;
+  --color-surface-raised:  #210A11;
 
   /* Borders */
-  --color-border:          rgba(255, 176, 191, 0.12);
-  --color-border-crimson:  rgba(255, 55, 91, 0.38);
-  --color-border-bright:   rgba(255, 71, 105, 0.68);
-  --color-border-subtle:   rgba(255, 176, 191, 0.12);
-  --color-border-strong:   rgba(255, 101, 127, 0.52);
+  --color-border:          rgba(255, 176, 191, 0.1);
+  --color-border-crimson:  rgba(255, 55, 91, 0.3);
+  --color-border-bright:   rgba(255, 101, 127, 0.52);
+  --color-border-subtle:   rgba(255, 176, 191, 0.1);
+  --color-border-strong:   rgba(255, 101, 127, 0.42);
 
   /* Accent */
   --color-accent:          #FF2450;
   --color-accent-dim:      #A51031;
   --color-accent-glow:     rgba(255, 36, 80, 0.3);
 
-  /* Header System Tokens (Figma Home · Desktop v2) */
-  --color-header-bg:       rgba(31, 5, 12, 0.82);
-  --color-header-border:   rgba(255, 58, 93, 0.52);
-  --color-header-nav-bg:   rgba(20, 3, 8, 0.62);
+  /* Header surface */
+  --color-header-bg:       #18070D;
+  --color-header-border:   rgba(255, 101, 127, 0.2);
+  --color-header-nav-bg:   #18070D;
   --color-header-cta-from: #FF3159;
   --color-header-cta-to:   #E50036;
 
@@ -40,13 +40,15 @@
   --radius-pill:           9999px;
   --radius-subtle:         6px;
 
-  /* Bento Specific Color Tokens */
-  --color-bento-bg:        rgba(37, 7, 15, 0.74);
-  --color-bento-border:    rgba(255, 153, 171, 0.15);
+  /* Shared card and shadow tokens */
+  --color-bento-bg:        #18070D;
+  --color-bento-border:    rgba(255, 153, 171, 0.1);
   --color-bento-border-hover: rgba(255, 52, 91, 0.58);
   --color-bento-glow:      rgba(255, 36, 80, 0.16);
-  --shadow-panel:          0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 196, 207, 0.05);
-  --shadow-accent:         0 0 24px rgba(255, 36, 80, 0.24);
+  --shadow-raised:         10px 10px 24px rgba(0, 0, 0, 0.62), -7px -7px 22px rgba(112, 22, 46, 0.2), inset 1px 1px 0 rgba(255, 196, 207, 0.035);
+  --shadow-inset:          inset 6px 6px 12px rgba(0, 0, 0, 0.58), inset -5px -5px 12px rgba(112, 22, 46, 0.18);
+  --shadow-raised-small:   4px 4px 10px rgba(0, 0, 0, 0.56), -3px -3px 9px rgba(112, 22, 46, 0.18), inset 1px 1px 0 rgba(255, 196, 207, 0.04);
+  --shadow-accent:         0 0 22px rgba(255, 36, 80, 0.2);
 
   /* Text */
   --color-text-main:       #FFF1F3;
@@ -64,30 +66,6 @@
   --color-success:         #22C55E;
   --color-warning:         #F59E0B;
   --color-error:           var(--color-accent);
-}
-
-/* 1984 Era Token & Radius Overrides — Zero Radii Enforced */
-html[data-era="1984"],
-[data-era="1984"] {
-  --radius-card:           0px !important;
-  --radius-banner:         0px !important;
-  --radius-bento:          0px !important;
-  --radius-bento-inner:    0px !important;
-  --radius-pill:           0px !important;
-  --radius-subtle:         0px !important;
-
-  --color-border:          #EE2626 !important;
-  --color-border-crimson:  #EE2626 !important;
-  --color-border-subtle:   rgba(238, 38, 38, 0.5) !important;
-  --color-border-strong:   #EE2626 !important;
-  --color-border-bright:   #EE2626 !important;
-  --color-bg:              #000000 !important;
-  --color-surface:         #000000 !important;
-  --color-surface-sunken:  #000000 !important;
-  --color-surface-elevated:#0A0A0A !important;
-  --color-surface-raised:  #0A0A0A !important;
-  --color-bento-bg:        #000000 !important;
-  --color-bento-border:    #EE2626 !important;
 }
 
 /* ── Typography Scale ───────────────────────────────────────────── */

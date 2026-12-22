@@ -430,9 +430,7 @@ export default function CaseStudyGrid({ items, mode = 'grid' }: Props) {
           border-radius: var(--radius-bento);
           display: flex;
           flex-direction: column;
-          box-shadow: var(--shadow-panel);
-          backdrop-filter: blur(14px) saturate(120%);
-          -webkit-backdrop-filter: blur(14px) saturate(120%);
+          box-shadow: var(--shadow-inset);
         }
 
         .cs-filter-bar__row {
@@ -531,15 +529,13 @@ export default function CaseStudyGrid({ items, mode = 'grid' }: Props) {
           flex-direction: column;
           height: 100%;
           overflow: hidden;
-          box-shadow: var(--shadow-panel);
-          backdrop-filter: blur(14px) saturate(120%);
-          -webkit-backdrop-filter: blur(14px) saturate(120%);
+          box-shadow: var(--shadow-raised);
           transition: border-color 0.15s ease, box-shadow 0.2s ease;
         }
 
         .cs-card:hover {
           border-color: var(--color-border-bright);
-          box-shadow: var(--shadow-panel), var(--shadow-accent);
+          box-shadow: var(--shadow-raised), var(--shadow-accent);
         }
 
         .cs-card__titlebar {

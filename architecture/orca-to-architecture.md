@@ -150,7 +150,6 @@ This document establishes the bidirectional traceability between the domain mode
 | User Role | Object Target | Action Label | Mechanical Target | State Mutation |
 | :--- | :--- | :--- | :--- | :--- |
 | **GUEST** | `case_study` | *Read Full Architecture* | `/work/{id}` | Navigates to deep case study layout |
-| **GUEST** | `case_study` | *Toggle Era Mode* | `SystemBar` / `⇧⌥E` | Toggles `document.documentElement.dataset.era` |
 | **GUEST** | `publication` | *Resolve DOI* | `https://doi.org/{doi}` | Opens external canonical journal link |
 | **GUEST** | `service` | *Initiate Scoped Inquiry* | `/#contact-drawer` | Pre-selects service option and focuses terminal input |
 | **GUEST** | `testimonial` | *Inspect Verified Reference* | `/about#testimonials` | Navigates to leadership endorsement grid |
@@ -167,11 +166,11 @@ This document establishes the bidirectional traceability between the domain mode
 
 | Component Island | File Path | Lifecycle Hydration | Motion & Accessibility Safeguards |
 | :--- | :--- | :--- | :--- |
-| **EdgeLottie** | `src/components/EdgeLottie.tsx` | `client:visible` | Wraps `@lottiefiles/dotlottie-react`. When `era === '1984'`, crushes canvas via `filter: url(#dither-1bit); image-rendering: pixelated;`. Animated Thessaloniki radar HUD fallback. |
+| **EdgeLottie** | `src/components/EdgeLottie.tsx` | `client:visible` | Wraps `@lottiefiles/dotlottie-react` with a responsive container and animated Thessaloniki radar HUD fallback. |
 | **SplitButton** | `src/components/SplitButton.tsx` | `client:load` / `client:visible` | Primary action button with attached dropdown toggle (`[ v ]`), separated by `--border-1bit`. Framer Motion height disclosure (`height: 0` $\rightarrow$ `auto`), live `[ COPIED TO CLIPBOARD ]` state, keyboard navigation (`Escape`, `Tab`). |
-| **DraggableFrame** | `src/components/DraggableFrame.tsx` | `client:idle` | Titlebar-only handle drag with Framer Motion `useDragControls` and click-to-front `z-index`. **Disabled on `< 768px`** and `prefers-reduced-motion` so mobile touch scrolling is never hijacked. Listens to `reset-windows` event. |
+| **DesktopWindow** | `src/components/DesktopWindow.astro` | Static | Static editorial card surface with in-body headings, paired raised shadows, and no titlebar, coordinate footer, or drag behavior. |
 | **MagneticTarget** | `src/components/MagneticTarget.tsx` | `client:load` / `client:visible` | Spring physics (`damping: 16, stiffness: 220`) pulling CTAs toward cursor within 40px radius. Disabled on touch (`pointerType === 'touch'`) and `prefers-reduced-motion`. |
-| **SystemBar** | `src/components/SystemBar.tsx` | `client:load` | Fixed header navigation aligned to Figma v2 with 300ms hardware CRT glitch transition on era switch (`Shift+Alt+E`), diagnostic modal trigger (`Shift+Alt+D`), and window reset (`Shift+Alt+W`). |
+| **SystemBar** | `src/components/SystemBar.tsx` | `client:load` | Fixed header navigation with diagnostic modal trigger (`Shift+Alt+D`). |
 
 ---
 
@@ -179,4 +178,4 @@ This document establishes the bidirectional traceability between the domain mode
 
 - **Build Verification:** All routes compile statically via `astro build` (`output: 'static'`).
 - **Zero Tailwind:** Styles use custom CSS tokens (`src/styles/tokens.css`) and atomic utilities (`src/styles/atomic.css`).
-- **Accessibility:** Tested at 360px and 1440px viewports with zero horizontal overflow and full keyboard navigation support (`Tab`, `Escape`, `Shift+Alt+E`, `Shift+Alt+D`).
+- **Accessibility:** Tested at 360px and 1440px viewports with zero horizontal overflow and full keyboard navigation support (`Tab`, `Escape`, `Shift+Alt+D`).
