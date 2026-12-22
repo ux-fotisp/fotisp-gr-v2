@@ -1,46 +1,14 @@
 /**
- * Shared navigation island. Keep route, section-scroll, and diagnostic
- * behavior here; visual styling lives in systembar.css.
+ * Shared navigation island. Keep route and section-scroll behavior here;
+ * visual styling lives in systembar.css.
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { clsx } from 'clsx';
 import { siteConfig } from '../config/site';
 
-function isInteractiveElement(el: Element | null): boolean {
-  if (!el) return false;
-  const tag = el.tagName.toLowerCase();
-  return (
-    tag === 'input' ||
-    tag === 'textarea' ||
-    tag === 'select' ||
-    (el as HTMLElement).isContentEditable
-  );
-}
-
 export default function SystemBar() {
   const [activeSection, setActiveSection] = useState<'work' | 'research' | 'architecture' | 'about'>('work');
-
-  // Diagnostic trigger handler
-  const triggerDiagnostic = useCallback(() => {
-    window.dispatchEvent(new CustomEvent('open-webdrift-installer'));
-  }, []);
-
-  // Global keyboard shortcut: Shift+Alt+D
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (isInteractiveElement(document.activeElement)) return;
-
-      // Shift+Alt+D: Trigger diagnostic
-      if (e.shiftKey && e.altKey && (e.key === 'D' || e.key === 'd')) {
-        e.preventDefault();
-        triggerDiagnostic();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [triggerDiagnostic]);
 
   // Section observer to update active nav pill
   useEffect(() => {
@@ -187,19 +155,6 @@ export default function SystemBar() {
                 Book a Call
               </span>
             </a>
-
-            {/* Diagnostic control */}
-            <div className="systembar__utilities" aria-label="System utilities">
-              <button
-                type="button"
-                className="systembar__diag-btn"
-                onClick={triggerDiagnostic}
-                aria-label="Run System Diagnostic (⇧⌥D)"
-                title="Run System Diagnostic (⇧⌥D)"
-              >
-                ⇧⌥D
-              </button>
-            </div>
           </div>
         </div>
       </header>

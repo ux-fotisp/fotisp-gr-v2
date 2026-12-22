@@ -2,7 +2,6 @@
 // BaseLayout.astro — master shell: SystemBar + ClientRouter + JSON-LD
 import { ClientRouter } from 'astro:transitions';
 import SystemBar from '../components/SystemBar';
-import WebdriftInstaller from '../components/WebdriftInstaller';
 import JsonLd from '../components/JsonLd.astro';
 import { siteConfig } from '../config/site';
 import '../styles/global.css';
@@ -121,9 +120,6 @@ const defaultSchema: Record<string, unknown>[] = [
 
     <!-- SystemBar: React 19 island, persisted across page swaps -->
     <SystemBar client:load transition:persist="system-bar" />
-
-    <!-- Webdrift System Diagnostic & Installer Modal -->
-    <WebdriftInstaller client:load transition:persist="webdrift-installer" />
 
     <!-- Page content -->
     <main id="main-content" tabindex="-1">

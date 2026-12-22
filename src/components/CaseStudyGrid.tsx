@@ -614,6 +614,7 @@ export default function CaseStudyGrid({ items, mode = 'grid' }: Props) {
           font-size: var(--text-xl);
           font-weight: var(--weight-regular);
           line-height: var(--leading-tight);
+          letter-spacing: 0.01em;
         }
 
         .cs-card__link {

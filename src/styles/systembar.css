@@ -159,35 +159,6 @@
   line-height: normal;
 }
 
-/* System Utilities: Diagnostic Button */
-.systembar__utilities {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.systembar__diag-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 12px;
-  background: var(--color-header-nav-bg);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 999px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: #71717A;
-  cursor: pointer;
-  transition: all 150ms ease;
-  white-space: nowrap;
-}
-
-.systembar__diag-btn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-  background-color: rgba(255, 36, 80, 0.1);
-}
-
 /* ── Responsive Adaptations ───────────────────────────────────────── */
 @media (max-width: 1280px) {
   .systembar {
@@ -211,9 +182,6 @@
   .systembar {
     width: min(calc(100% - 2rem), var(--container-xl, 1280px));
     padding: 10px 16px;
-  }
-  .systembar__utilities {
-    display: none;
   }
 }
 

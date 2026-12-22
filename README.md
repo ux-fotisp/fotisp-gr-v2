@@ -71,9 +71,6 @@ The CLI interactively:
 
 ## 🕹️ Interactive Controls & Telemetry
 
-### Keyboard Shortcuts
-- **`Shift + Alt + D`**: Toggle System Diagnostic HUD overlay.
-
 ### Motion & UI Paradigms
 - **Editorial Cards (`DesktopWindow.astro`):** Static content surfaces use in-body editorial headings and soft raised shadows; form controls use recessed surfaces.
 - **Magnetic Buttons (`MagneticTarget.tsx`):** Lightweight spring physics attract key primary CTAs toward the user cursor.

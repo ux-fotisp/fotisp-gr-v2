@@ -170,7 +170,7 @@ This document establishes the bidirectional traceability between the domain mode
 | **SplitButton** | `src/components/SplitButton.tsx` | `client:load` / `client:visible` | Primary action button with attached dropdown toggle (`[ v ]`), separated by `--border-1bit`. Framer Motion height disclosure (`height: 0` $\rightarrow$ `auto`), live `[ COPIED TO CLIPBOARD ]` state, keyboard navigation (`Escape`, `Tab`). |
 | **DesktopWindow** | `src/components/DesktopWindow.astro` | Static | Static editorial card surface with in-body headings, paired raised shadows, and no titlebar, coordinate footer, or drag behavior. |
 | **MagneticTarget** | `src/components/MagneticTarget.tsx` | `client:load` / `client:visible` | Spring physics (`damping: 16, stiffness: 220`) pulling CTAs toward cursor within 40px radius. Disabled on touch (`pointerType === 'touch'`) and `prefers-reduced-motion`. |
-| **SystemBar** | `src/components/SystemBar.tsx` | `client:load` | Fixed header navigation with diagnostic modal trigger (`Shift+Alt+D`). |
+| **SystemBar** | `src/components/SystemBar.tsx` | `client:load` | Fixed header navigation with active-section tracking and smooth anchor scrolling. |
 
 ---
 
@@ -178,4 +178,4 @@ This document establishes the bidirectional traceability between the domain mode
 
 - **Build Verification:** All routes compile statically via `astro build` (`output: 'static'`).
 - **Zero Tailwind:** Styles use custom CSS tokens (`src/styles/tokens.css`) and atomic utilities (`src/styles/atomic.css`).
-- **Accessibility:** Tested at 360px and 1440px viewports with zero horizontal overflow and full keyboard navigation support (`Tab`, `Escape`, `Shift+Alt+D`).
+- **Accessibility:** Tested at 360px and 1440px viewports with zero horizontal overflow and full keyboard navigation support (`Tab`, `Escape`).

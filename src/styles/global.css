@@ -62,7 +62,7 @@ h1, h2 {
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: 0.01em;
   color: var(--color-text);
 }
 
@@ -170,9 +170,7 @@ textarea {
 .btn-discovery-cta,
 .alert-btn,
 .terminal-btn,
-.footer-btn,
-.systembar__nav-link,
-.systembar__diag-btn {
+.systembar__nav-link {
   box-shadow: var(--shadow-raised-small);
 }
 

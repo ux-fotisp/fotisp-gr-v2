@@ -348,5 +348,5 @@ react_islands:
     purpose: "Tactile spring-physics CTA magnetic pull respecting reduced motion"
     lifecycle: "client:load / client:visible"
   - component: "src/components/SystemBar.tsx"
-    purpose: "Fixed navigation with diagnostic trigger (Shift+Alt+D)"
+    purpose: "Fixed navigation with active-section tracking and smooth anchor scrolling"
     lifecycle: "client:load"
