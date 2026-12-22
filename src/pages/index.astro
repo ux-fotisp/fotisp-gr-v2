@@ -666,7 +666,7 @@ const indexSchema = [
   .hero-h1 {
     font-family: var(--font-display, sans-serif);
     font-size: clamp(2.5rem, 5.5vw, 4.4rem);
-    font-weight: 900;
+    font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.035em;
     margin: 0;
@@ -675,7 +675,7 @@ const indexSchema = [
   }
 
   .hero-h1__part1 {
-    color: #f4f4f5;
+    color: var(--color-text-main, #fff1f3);
   }
 
   .hero-h1__part2 {
@@ -752,7 +752,7 @@ const indexSchema = [
     gap: 1rem;
     position: relative;
     backdrop-filter: blur(12px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-panel);
   }
 
   .hud-bento__header {
@@ -813,9 +813,12 @@ const indexSchema = [
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-    border-top: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
-    border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+    background: var(--color-bento-bg);
+    border: 1px solid var(--color-bento-border);
+    border-radius: var(--radius-bento);
     padding-block: 1.5rem;
+    padding-inline: 1.5rem;
+    box-shadow: var(--shadow-panel);
   }
 
   @media (max-width: 640px) {
@@ -834,7 +837,7 @@ const indexSchema = [
   .authority-tile__val {
     font-family: var(--font-display, sans-serif);
     font-size: clamp(1.2rem, 1.8vw, 1.5rem);
-    font-weight: 700;
+    font-weight: 400;
     color: var(--color-accent, #ee2626);
   }
 
@@ -848,7 +851,7 @@ const indexSchema = [
     font-family: var(--font-body, sans-serif);
     font-size: 0.88rem;
     font-weight: 600;
-    color: #f4f4f5;
+    color: var(--color-text-main, #fff1f3);
   }
 
   .authority-tile__ctx {
@@ -880,7 +883,7 @@ const indexSchema = [
   .section-title {
     font-family: var(--font-display, sans-serif);
     font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: #f4f4f5;
@@ -892,7 +895,7 @@ const indexSchema = [
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    background: rgba(18, 12, 14, 0.85);
+    background: var(--color-header-bg);
     border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
     border-radius: var(--radius-pill, 9999px);
     padding: 0.25rem 0.35rem;
@@ -993,7 +996,7 @@ const indexSchema = [
   .bento-card__title {
     font-family: var(--font-display, sans-serif);
     font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.25;
     color: #f4f4f5;
     margin: 0;
@@ -1120,7 +1123,7 @@ const indexSchema = [
   .research-row__title {
     font-family: var(--font-display, sans-serif);
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 400;
     color: #f4f4f5;
     margin: 0;
   }
@@ -1196,7 +1199,7 @@ const indexSchema = [
   .methodology-title {
     font-family: var(--font-display, sans-serif);
     font-size: clamp(1.8rem, 3vw, 2.5rem);
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.15;
     color: #f4f4f5;
     margin: 0;
@@ -1266,7 +1269,7 @@ const indexSchema = [
   .pillar-title {
     font-family: var(--font-display, sans-serif);
     font-size: 1.15rem;
-    font-weight: 700;
+    font-weight: 400;
     color: #f4f4f5;
     margin: 0;
   }
@@ -1317,7 +1320,7 @@ const indexSchema = [
   .bio-banner__headline {
     font-family: var(--font-display, sans-serif);
     font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.15;
     color: #ffffff;
     margin: 0;
@@ -1382,7 +1385,7 @@ const indexSchema = [
 
   /* ── SECTION 6: CONTACT DRAWER & MINIMAL FOOTER ────────────────── */
   .terminal-card {
-    background: #090506;
+    background: var(--color-bento-bg);
     border: 1px solid var(--color-bento-border, rgba(255, 255, 255, 0.08));
     border-radius: var(--radius-bento, 24px);
     overflow: hidden;
@@ -1491,15 +1494,19 @@ const indexSchema = [
 
   .form-control {
     width: 100%;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--color-surface-sunken);
     border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
-    border-radius: var(--radius-subtle, 6px);
+    border-radius: var(--radius-card);
     padding: 0.65rem 0.85rem;
-    color: #f4f4f5;
+    color: var(--color-text-main);
     font-family: var(--font-mono, monospace);
     font-size: 0.8rem;
     box-sizing: border-box;
     transition: border-color 180ms ease;
+  }
+
+  .form-control:not(.form-control--textarea) {
+    border-radius: var(--radius-pill);
   }
 
   .form-control:focus {
@@ -1510,6 +1517,7 @@ const indexSchema = [
 
   .form-control--textarea {
     resize: vertical;
+    border-radius: var(--radius-card);
   }
 
   .terminal-footer {

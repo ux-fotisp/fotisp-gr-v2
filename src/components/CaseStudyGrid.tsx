@@ -425,10 +425,14 @@ export default function CaseStudyGrid({ items, mode = 'grid' }: Props) {
 
         /* ── Filter Bar ─────────────────────────────── */
         .cs-filter-bar {
-          background-color: var(--color-surface);
+          background-color: var(--color-bento-bg);
           border: var(--border-1bit);
+          border-radius: var(--radius-bento);
           display: flex;
           flex-direction: column;
+          box-shadow: var(--shadow-panel);
+          backdrop-filter: blur(14px) saturate(120%);
+          -webkit-backdrop-filter: blur(14px) saturate(120%);
         }
 
         .cs-filter-bar__row {
@@ -456,6 +460,7 @@ export default function CaseStudyGrid({ items, mode = 'grid' }: Props) {
           position: relative;
           background: transparent;
           border: 1px solid var(--color-border);
+          border-radius: var(--radius-pill);
           color: var(--color-text-muted);
           padding: 4px 12px;
           font-family: var(--font-mono);
@@ -519,16 +524,22 @@ export default function CaseStudyGrid({ items, mode = 'grid' }: Props) {
 
         /* ── Card ───────────────────────────────────── */
         .cs-card {
-          background-color: var(--color-surface);
+          background-color: var(--color-bento-bg);
           border: var(--border-1bit);
+          border-radius: var(--radius-bento);
           display: flex;
           flex-direction: column;
           height: 100%;
-          transition: border-color 0.15s ease;
+          overflow: hidden;
+          box-shadow: var(--shadow-panel);
+          backdrop-filter: blur(14px) saturate(120%);
+          -webkit-backdrop-filter: blur(14px) saturate(120%);
+          transition: border-color 0.15s ease, box-shadow 0.2s ease;
         }
 
         .cs-card:hover {
           border-color: var(--color-border-bright);
+          box-shadow: var(--shadow-panel), var(--shadow-accent);
         }
 
         .cs-card__titlebar {
@@ -583,6 +594,7 @@ export default function CaseStudyGrid({ items, mode = 'grid' }: Props) {
           padding: 2px 8px;
           background-color: var(--color-surface-sunken);
           border: 1px solid var(--color-border);
+          border-radius: var(--radius-pill);
           color: var(--color-text-muted);
         }
 
@@ -602,8 +614,9 @@ export default function CaseStudyGrid({ items, mode = 'grid' }: Props) {
         }
 
         .cs-card__heading {
+          font-family: var(--font-display);
           font-size: var(--text-xl);
-          font-weight: var(--weight-bold);
+          font-weight: var(--weight-regular);
           line-height: var(--leading-tight);
         }
 

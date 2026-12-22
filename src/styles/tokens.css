@@ -1,37 +1,39 @@
 /* =================================================================
    tokens.css — Design System Custom Properties
-   fotisp.gr v2 | Obsidian × Crimson palette
-   Swiss editorial × 1-bit retro OS metaphor
+   fotisp.gr v2 | Bordeaux glass × crimson palette
+   Editorial display × 1-bit retro OS metaphor
    ================================================================= */
 
 /* ── Colour Palette ─────────────────────────────────────────────── */
 :root {
   /* Ground */
-  --color-bg:              #080303;
-  --color-surface:         #0F0A0C;
-  --color-surface-elevated:#160E11;
-  --color-surface-raised:  #160E11;
+  --color-bg:              #100307;
+  --color-surface:         #1A080D;
+  --color-surface-sunken:  #0C0205;
+  --color-surface-elevated:#260B13;
+  --color-surface-raised:  #2B0D16;
 
   /* Borders */
-  --color-border:          rgba(255, 255, 255, 0.08);
-  --color-border-crimson:  rgba(238, 38, 38, 0.35);
-  --color-border-subtle:   rgba(255, 255, 255, 0.08);
-  --color-border-strong:   rgba(255, 255, 255, 0.15);
+  --color-border:          rgba(255, 176, 191, 0.12);
+  --color-border-crimson:  rgba(255, 55, 91, 0.38);
+  --color-border-bright:   rgba(255, 71, 105, 0.68);
+  --color-border-subtle:   rgba(255, 176, 191, 0.12);
+  --color-border-strong:   rgba(255, 101, 127, 0.52);
 
   /* Accent */
-  --color-accent:          #EE2626;
-  --color-accent-dim:      #9b1a1a;
-  --color-accent-glow:     rgba(238, 38, 38, 0.25);
+  --color-accent:          #FF2450;
+  --color-accent-dim:      #A51031;
+  --color-accent-glow:     rgba(255, 36, 80, 0.3);
 
   /* Header System Tokens (Figma Home · Desktop v2) */
-  --color-header-bg:       rgba(10, 10, 12, 0.75);
-  --color-header-border:   #ff1e56;
-  --color-header-nav-bg:   #030304;
-  --color-header-cta-from: #fe113d;
-  --color-header-cta-to:   #56061a;
+  --color-header-bg:       rgba(31, 5, 12, 0.82);
+  --color-header-border:   rgba(255, 58, 93, 0.52);
+  --color-header-nav-bg:   rgba(20, 3, 8, 0.62);
+  --color-header-cta-from: #FF3159;
+  --color-header-cta-to:   #E50036;
 
   /* Surface Radius Architecture (Stage 11 & Bento) */
-  --radius-card:           16px;
+  --radius-card:           20px;
   --radius-banner:         20px;
   --radius-bento:          24px;
   --radius-bento-inner:    16px;
@@ -39,22 +41,24 @@
   --radius-subtle:         6px;
 
   /* Bento Specific Color Tokens */
-  --color-bento-bg:        rgba(15, 10, 12, 0.72);
-  --color-bento-border:    rgba(255, 255, 255, 0.08);
-  --color-bento-border-hover: rgba(238, 38, 38, 0.35);
-  --color-bento-glow:      rgba(238, 38, 38, 0.12);
+  --color-bento-bg:        rgba(37, 7, 15, 0.74);
+  --color-bento-border:    rgba(255, 153, 171, 0.15);
+  --color-bento-border-hover: rgba(255, 52, 91, 0.58);
+  --color-bento-glow:      rgba(255, 36, 80, 0.16);
+  --shadow-panel:          0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 196, 207, 0.05);
+  --shadow-accent:         0 0 24px rgba(255, 36, 80, 0.24);
 
   /* Text */
-  --color-text-main:       #F4F4F5;
+  --color-text-main:       #FFF1F3;
   --color-text:            var(--color-text-main);
-  --color-text-muted:      #A1A1AA;
-  --color-text-faint:      #71717A;
-  --color-text-inverse:    #080303;
+  --color-text-muted:      #C9A6AE;
+  --color-text-faint:      #96717A;
+  --color-text-inverse:    #19040A;
 
   /* System UI chrome */
-  --color-chrome-bg:       rgba(18, 12, 14, 0.85);
-  --color-chrome-border:   rgba(255, 255, 255, 0.08);
-  --color-chrome-text:     #A1A1AA;
+  --color-chrome-bg:       rgba(35, 7, 15, 0.88);
+  --color-chrome-border:   rgba(255, 153, 171, 0.15);
+  --color-chrome-text:     #C9A6AE;
 
   /* Semantic */
   --color-success:         #22C55E;
@@ -76,8 +80,10 @@ html[data-era="1984"],
   --color-border-crimson:  #EE2626 !important;
   --color-border-subtle:   rgba(238, 38, 38, 0.5) !important;
   --color-border-strong:   #EE2626 !important;
+  --color-border-bright:   #EE2626 !important;
   --color-bg:              #000000 !important;
   --color-surface:         #000000 !important;
+  --color-surface-sunken:  #000000 !important;
   --color-surface-elevated:#0A0A0A !important;
   --color-surface-raised:  #0A0A0A !important;
   --color-bento-bg:        #000000 !important;
@@ -87,9 +93,9 @@ html[data-era="1984"],
 /* ── Typography Scale ───────────────────────────────────────────── */
 :root {
   /* Font families */
-  --font-display:  'TT Supermolot Neue', sans-serif;
-  --font-body:     'Manrope', sans-serif;
-  --font-mono:     'JetBrains Mono', monospace;
+  --font-display:  'Instrument Serif', 'Iowan Old Style', 'Baskerville', Georgia, serif;
+  --font-body:     'Instrument Sans', 'Manrope', 'Helvetica Neue', sans-serif;
+  --font-mono:     'Source Code Pro', 'JetBrains Mono', monospace;
 
   /* Fluid type scale — clamp(min, preferred, max)
      Base: 16px, Scale: 1.333 (perfect fourth) */
@@ -165,9 +171,9 @@ html[data-era="1984"],
   --border-style-1bit: solid;
 
   /* Composite shorthands */
-  --border-1bit:         1px solid var(--color-accent);
+  --border-1bit:         1px solid var(--color-border-crimson);
   --border-1bit-subtle:  1px solid var(--color-border-subtle);
-  --border-1bit-strong:  1px solid var(--color-accent);
+  --border-1bit-strong:  1px solid var(--color-border-bright);
   --border-1bit-accent:  1px solid var(--color-accent);
 
   /* 1-bit rounded corners (deliberately minimal) */
@@ -195,14 +201,14 @@ html[data-era="1984"],
 
 /* ── System Bar dimensions ──────────────────────────────────────── */
 :root {
-  --systembar-height: 84px;
+  --systembar-height: 96px;
   --window-titlebar:  32px;
   --window-min-width: 240px;
 }
 
 @media (max-width: 768px) {
   :root {
-    --systembar-height: 116px;
+    --systembar-height: 132px;
   }
 }
 

@@ -1,24 +1,6 @@
 /**
- * SystemBar.tsx — Header & Navigation Bar
- * React 19 island: client:load
- *
- * Implements EXACT Figma "Home · Desktop v2" (node-id="7:54"):
- *  - Border: 1px solid #ff1e56 (bottom border on full header)
- *  - Background: rgba(10, 10, 12, 0.75) with backdrop-blur(8px)
- *  - Identity (Left):
- *      - Logo: /images/fotisp-logo.png (44.57px x 48px)
- *      - Text: "Fotios Pastrakis" in JetBrains Mono 20px #f3f4f6
- *  - Segmented Navigation (Center):
- *      - Container: pill (border-radius: 999px), bg: #030304, border: 1px solid #ff1e56, p: 8px, gap: 16px
- *      - Active link: bg: #191b23, px: 16px, py: 8px, rounded: 999px, text: #f3f4f6 18px tracking: 0.54px
- *      - Inactive link: bg: transparent, px: 16px, py: 8px, text: #9ca3af 18px tracking: 0.54px
- *      - Links: Work (/#work), Research (/#research), Architecture (/#methodology), About (/about)
- *  - Call to Action (Right):
- *      - Primary Button: "Book a Call", bg-gradient to right (#fe113d to #56061a), border: 1px solid #fe113d,
- *        rounded: 999px, px: 24px, py: 16px, font: JetBrains Mono Bold 18px #f3f4f6
- *      - Smooth scroll to #contact-drawer and focus input
- *  - Integrated Controls:
- *      - 2026 / 1984 era toggle (Shift+Alt+E) & diagnostic (⇧⌥D) preserved seamlessly
+ * Shared navigation island. Keep route, section-scroll, era-toggle, and
+ * diagnostic behavior here; visual styling lives in systembar.css.
  */
 
 import { useState, useEffect, useCallback } from 'react';
